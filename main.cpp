@@ -19,18 +19,36 @@ void fibonacci_sum() {
     (void)acc;
 }
 
+void bit_flip() {
+    unsigned int n = 0b1100u;
+    unsigned int flipped = n ^ 0b1111u;
+    (void)flipped;
+}
+
+void text_contains() {
+    std::string text = "hidden harbor";
+    std::string part = "harbor";
+    bool found = false;
+    for (std::size_t i = 0; i + part.size() <= text.size(); ++i) {
+        bool match = true;
+        for (std::size_t j = 0; j < part.size(); ++j) {
+            if (text[i + j] != part[j]) { match = false; break; }
+        }
+        if (match) { found = true; break; }
+    }
+    (void)found;
+}
+
 extern "C" int gentle_boulder();
-extern "C" void bright_thicket();
-extern "C" void serene_beacon();
-extern "C" void eager_haven();
-extern "C" void vivid_signal();
+extern "C" void amber_crescent();
+extern "C" void subtle_prism();
 
 int main() {
     min_of_two();
     fibonacci_sum();
-    bright_thicket();
-    serene_beacon();
-    eager_haven();
-    vivid_signal();
+    bit_flip();
+    text_contains();
+    amber_crescent();
+    subtle_prism();
     return gentle_boulder();
 }
